@@ -1,0 +1,49 @@
+{
+  "name": "daiban",
+  "version": "1.0.0",
+  "private": true,
+  "description": "桌面待办",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node renderer/logic.test.cjs",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.local.daiban",
+    "productName": "待办",
+    "executableName": "daiban",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "!renderer/logic.test.cjs"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": false,
+      "shortcutName": "待办",
+      "uninstallDisplayName": "待办",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "artifactName": "待办安装包.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}
